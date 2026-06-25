@@ -34,7 +34,8 @@ void test_memcpy() {
         // overlapping memory, so such inputs must be skipped.
         if ((s < d + len) && (d < s + len)) continue;
         reset();
-        memcpy(data + d, data + s, len);
+        void *p = memcpy(data + d, data + s, len);
+        assert(p == data+d);
         // 目标区间应被写为源区间的原始值
         check_seq(d, d + len, s + 1);
         // 源区间和其他未覆盖的位置保持 reset 后的值
